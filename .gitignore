@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Generated keys (NEVER commit these). Anchored to repo root so src/keys/ is
+# still tracked.
+*.pem
+*.key
+/keys/
+!/keys/.gitkeep
+
+# Audit trail / runtime data
+/data/
+*.jsonl
+
+# Institution-specific configuration produced by `pnpm setup-gateway`.
+# Each Gateway operator generates this on their own server; checking it in
+# would either leak deployment-specific URLs or get out of sync.
+/config/
+
+# Deployment-specific compose override
+/docker-compose.override.yml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# MS Office lock / temp files
+~$*.pptx
+~$*.docx
+~$*.xlsx
+.~lock.*

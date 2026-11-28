@@ -1,0 +1,44 @@
+{
+  "_about": "University B (univ-b) のローカルモード用トラストリスト。`pnpm regenerate-trust-lists-example` で keys/*/public.jwk.json + keys/*/tls.crt から生成。gateway_url は localhost:844X (mTLS /messages port)、同じ開発マシン上で複数の Gateway を並走させるデモ／PoC リハーサル用。本番運用 (機関ごとに別サーバ) では `pnpm setup-gateway` + `pnpm trust-list add` を使う。",
+  "version": 1,
+  "members": [
+    {
+      "iss": "https://univ-a.example",
+      "name": "University A",
+      "gateway_url": "https://localhost:8443",
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "x": "shRgKp_lHJfZ-pyb4WPLg4DNy-VGyZZxGjhUgIz3M0o",
+            "y": "qmO_wmDCj7mdYPqYyOVAFyvqCRPagCvzNxk_3laAKFU",
+            "crv": "P-256",
+            "kid": "gw-2026-01",
+            "alg": "ES256",
+            "use": "sig"
+          }
+        ]
+      },
+      "tls_cert_pem": "-----BEGIN CERTIFICATE-----\r\nMIIDfjCCAmagAwIBAgIRAJ+mKOLAF0bbuxT+juiuqKUwDQYJKoZIhvcNAQELBQAw\r\nQjEfMB0GA1UEAxMWaHR0cHM6Ly91bml2LWEuZXhhbXBsZTEfMB0GA1UEChMWaHR0\r\ncHM6Ly91bml2LWEuZXhhbXBsZTAeFw0yNjExMjIxMTMzMTVaFw0zMTExMjIxMTMz\r\nMTVaMEIxHzAdBgNVBAMTFmh0dHBzOi8vdW5pdi1hLmV4YW1wbGUxHzAdBgNVBAoT\r\nFmh0dHBzOi8vdW5pdi1hLmV4YW1wbGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw\r\nggEKAoIBAQCmG9nRlWUt2D+Xzs1bXsPjbMvgTrMkF0//4Gc/GCnD6wXxO5bfd3Uu\r\nUF2Of4YQJT8umU8XZdqj7sU66+XFF6y4Ts1OYvAJ8cprsoVjT3+KDSA591JpX17t\r\n8O9xtvDNQ3xE6wZhkonSJqOBDrhJ1ruOKqnTYQqfneCq82wPs6elhKKlgpYzkIq0\r\nSAescf2/Ul4w5VozXudm3KJ+DV62QsnmJV1W8lRcaj+db3OB2sARVLwCA3T+0/uf\r\nyPYdJt9YQjr7tr6NpzyX1At0n6Jwg2KsFPK5HRmt5MDYWmGeJG0E6jdOQuvbj9tN\r\n69yC2GR6VXqvWWs7vyKzkfbC6ckSWORvAgMBAAGjbzBtMAkGA1UdEwQCMAAwCwYD\r\nVR0PBAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjA0BgNVHREE\r\nLTArggZ1bml2LWGCCWxvY2FsaG9zdIcEfwAAAYcQAAAAAAAAAAAAAAAAAAAAATAN\r\nBgkqhkiG9w0BAQsFAAOCAQEAD3HAjrbqyh4ySOFetAtqsVm8/90d5Tb8D1iKgwLB\r\n4RExVEdFwanbh3niWIha3/UPK9L4h46w91X4kBcLPcHvJlZzR3DTc15b6TaGQ73R\r\n9vguGgaaeZhnlUGAX6mS/mmnaFeEMJ+VL1HbfuFwo8nRSoS2KTPBMFJxYNlzjFHz\r\no0bF2r+q3VSlczHhGmBzS1QpAQpMUs//Xws+BVnO6VKjMYZNTAJZyUUUfPR65tvz\r\ngYt7ZsfMLRgiOLfVHv8BEZLpZhJltXk7usqEofgQeSFwhfb9uPkY9EJKiOv+TBkz\r\nIcJ49sD49q8I8G0j0RfJF5dQS4fhJzqCZx7XN8J/4m/kIw==\r\n-----END CERTIFICATE-----\r\n"
+    },
+    {
+      "iss": "https://univ-b.example",
+      "name": "University B",
+      "gateway_url": "https://localhost:8444",
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "x": "hjNRdgV_r7r1BSMBobWD3Ro0odgWarGJGym69IPHdjM",
+            "y": "dwjQSvpjotR7k1DH5BF8L3D_CzKilBw4Hr3EJ4NfQJE",
+            "crv": "P-256",
+            "kid": "gw-2026-01",
+            "alg": "ES256",
+            "use": "sig"
+          }
+        ]
+      },
+      "tls_cert_pem": "-----BEGIN CERTIFICATE-----\r\nMIIDfjCCAmagAwIBAgIRAM3ms3xEbfEspzx6vCH3go0wDQYJKoZIhvcNAQELBQAw\r\nQjEfMB0GA1UEAxMWaHR0cHM6Ly91bml2LWIuZXhhbXBsZTEfMB0GA1UEChMWaHR0\r\ncHM6Ly91bml2LWIuZXhhbXBsZTAeFw0yNjExMjIxMTMzMTZaFw0zMTExMjIxMTMz\r\nMTZaMEIxHzAdBgNVBAMTFmh0dHBzOi8vdW5pdi1iLmV4YW1wbGUxHzAdBgNVBAoT\r\nFmh0dHBzOi8vdW5pdi1iLmV4YW1wbGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw\r\nggEKAoIBAQDXMvU0Sz+am/n82NGkoOxKBIsK5lp0ir56YfHGgvihlYfPhM3dNm75\r\nir0G4AYQdaz/ev9gkxURbXp+YHpq+NJ9Vh2DM3zC6Lq7LODChT0eIXJwbGLmwEiX\r\nj4lcNCrfM2OofEEwCsBLMz52kgl4qAyTDzLqIVcx163/5PmLYqsgE3I1ahhdIC7x\r\nRodUagczWLgB5HieaR482CxiX4IjAFvNi/ENmYSKOqNOVRZSQi6ggzdLAP5Y4oN+\r\nU4geaNWb2Hm6FN5o7Oq2ah9dtwU7LrbKFSn/l4QG9FTKa04rRJ4zb7AQzok3kQB8\r\n9UZY6yRUxpgLW74j0BvBc1ok6AwzjTOxAgMBAAGjbzBtMAkGA1UdEwQCMAAwCwYD\r\nVR0PBAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjA0BgNVHREE\r\nLTArggZ1bml2LWKCCWxvY2FsaG9zdIcEfwAAAYcQAAAAAAAAAAAAAAAAAAAAATAN\r\nBgkqhkiG9w0BAQsFAAOCAQEAplyxutRvLs0C7GQ91kn/kB6oN9mPp2TVG46mP9Fa\r\nDy4H+zGaNaD3Gr0METRbNeBgZvJxxnWc+pZyqFFYWlAYG9+yT8UN+gXbI6xpxPWJ\r\niMquc1dFtkfvBFecZmoFpaPKSeqI8IxKtdEUVhMN/fykbNLLCUigc8cvUgql6lEx\r\nGyp/Ibi93JWw/RsojSv2cixRNCTZGHYscr4VFjomxMbFHk88RB37WYo0B5XX2wqk\r\no/SZtjHHCq9rH0DgVdVLRQ69pccat3/DM/MMEIGKL6VPio5CFPfAlmNZNBo6VKMX\r\nkX/L162wOTE5EpHxRqX3n6ByqbrlcROe10BOPvqX7vyPzQ==\r\n-----END CERTIFICATE-----\r\n"
+    }
+  ]
+}

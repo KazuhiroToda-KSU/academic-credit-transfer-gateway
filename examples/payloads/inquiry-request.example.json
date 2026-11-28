@@ -1,0 +1,18 @@
+{
+  "_about": "inquiry_request: home institution (University A) → host institution (University B). Asks whether an applicant can be accepted for a course. Carries no student identifier. prerequisites_completed lists course IDs in the home institution's vocabulary. Decoded JWS (see ./README.md).",
+  "header": {
+    "alg": "ES256",
+    "kid": "gw-2026-01",
+    "typ": "JWT"
+  },
+  "payload": {
+    "iss": "https://univ-a.example",
+    "aud": "https://univ-b.example",
+    "iat": 1780272000,
+    "request_id": "0a4d8f12-7c63-4a9b-8e12-3b5d9c2a4f1b",
+    "msg_type": "inquiry_request",
+    "target_course_id": "データ活用入門",
+    "target_term": "2026",
+    "prerequisites_completed": ["MATH-101", "MATH-102"]
+  }
+}

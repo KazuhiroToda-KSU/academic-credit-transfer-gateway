@@ -1,0 +1,12 @@
+node_modules
+dist
+data
+keys
+.git
+.github
+.vscode
+.idea
+*.log
+*.tsbuildinfo
+coverage
+.DS_Store

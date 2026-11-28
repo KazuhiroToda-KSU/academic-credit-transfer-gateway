@@ -1,0 +1,18 @@
+{
+  "_about": "Production-shaped trust list for University A (illustrative, not runnable as-is). Uses `jwks_uri` instead of inline `jwks`: each institution publishes its public keys at `https://<domain>/.well-known/jwks.json`, and the receiving Gateway fetches that URL over HTTPS at verification time. TLS authenticates the transport, so out-of-band thumbprint confirmation is not required. Key rotation is performed by updating jwks.json on the issuing side; the trust list itself does not need to change.",
+  "version": 1,
+  "members": [
+    {
+      "iss": "https://univ-a.example",
+      "name": "University A",
+      "gateway_url": "https://gateway.univ-a.example",
+      "jwks_uri": "https://univ-a.example/.well-known/jwks.json"
+    },
+    {
+      "iss": "https://univ-b.example",
+      "name": "University B",
+      "gateway_url": "https://gateway.univ-b.example",
+      "jwks_uri": "https://univ-b.example/.well-known/jwks.json"
+    }
+  ]
+}

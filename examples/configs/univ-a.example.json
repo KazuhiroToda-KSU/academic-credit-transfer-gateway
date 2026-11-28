@@ -1,0 +1,25 @@
+{
+  "_about": "Sample Gateway config for University A (home), local variant. Runs the 3-message subset (enrollment_confirmation / grade_report / enrollment_cancellation); delete enabled_msg_types to accept all 5 message types including inquiry_request / inquiry_response. mTLS layout: peers send to messages_port, the operator's browser uses port. institution_codes (short codes for transaction display IDs) are optional and omitted here.",
+  "iss": "https://univ-a.example",
+  "private_key_path": "keys/univ-a/private.jwk.json",
+  "agreement_list_path": "examples/trust-lists/univ-a.example.json",
+  "audit_trail_path": "data/univ-a/audit.jsonl",
+  "port": 8080,
+  "host": "127.0.0.1",
+  "tls_key_path": "keys/univ-a/tls.key",
+  "tls_cert_path": "keys/univ-a/tls.crt",
+  "messages_port": 8443,
+  "enabled_msg_types": ["enrollment_confirmation", "grade_report", "enrollment_cancellation"],
+  "shared_id_local_rule": {
+    "prefix": "u",
+    "lowercase": true
+  },
+  "send_student_name": true,
+  "role": "home",
+  "course_map_path": "examples/course-maps/course-map.sample.json",
+  "shared_id_domain": "univ-a.example",
+  "domain_normalization": {
+    "mail.univ-a.example": "univ-a.example"
+  },
+  "csv_output_encoding": "utf8"
+}

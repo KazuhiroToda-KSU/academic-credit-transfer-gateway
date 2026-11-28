@@ -1,0 +1,69 @@
+{
+  "name": "academic-credit-transfer-gateway",
+  "version": "0.0.1",
+  "description": "Reference implementation of an inter-institutional credit transfer protocol with VC-aligned signature design (Layer 2, JWS-based).",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "generate-keys": "tsx src/cli/generate-keys.ts",
+    "generate-tls-cert": "tsx src/cli/generate-tls-cert.ts",
+    "generate-pilot-2026": "tsx src/cli/generate-pilot-2026.ts",
+    "generate-grades-from-audit": "tsx src/cli/generate-grades-from-audit.ts",
+    "generate-json-schema": "tsx src/cli/generate-json-schema.ts",
+    "gateway": "tsx src/cli/start-gateway.ts",
+    "csv-import": "tsx src/cli/csv-import.ts",
+    "csv-export": "tsx src/cli/csv-export.ts",
+    "audit-replay": "tsx src/cli/audit-replay.ts",
+    "regenerate-trust-lists-docker": "tsx src/cli/regenerate-trust-lists-docker.ts",
+    "regenerate-trust-lists-example": "tsx src/cli/regenerate-trust-lists-example.ts",
+    "jwk-thumbprint": "tsx src/cli/jwk-thumbprint.ts",
+    "setup-gateway": "tsx src/cli/setup-gateway.ts",
+    "trust-list": "tsx src/cli/trust-list.ts",
+    "pilot-csv": "tsx src/cli/pilot-csv.ts",
+    "pilot-stats": "tsx src/cli/pilot-stats.ts"
+  },
+  "dependencies": {
+    "@fastify/formbody": "^8.0.2",
+    "@fastify/multipart": "^10.0.0",
+    "@fastify/static": "^9.1.3",
+    "csv-parse": "^6.2.1",
+    "csv-stringify": "^6.7.0",
+    "fastify": "5.12.5",
+    "iconv-lite": "^0.7.3",
+    "jose": "^6.2.3",
+    "node-forge": "1.4.3",
+    "undici": "8.12.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.0",
+    "@types/node-forge": "^1.3.14",
+    "@vitest/coverage-v8": "^2.1.9",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "packageManager": "pnpm@10.33.2+sha512.a90faf6feeab71ad6c6e57f94e0fe1a12f5dcc22cd754db40ae9593eb6a3e0b6b12e3540218bb37ae083404b1f2ce6db2a4121e979829b4aff94b99f49da1cf8",
+  "pnpm": {
+    "overrides": {
+      "@fastify/busboy": "3.2.2",
+      "fast-uri@3": "3.1.9",
+      "find-my-way": "9.7.0"
+    }
+  }
+}

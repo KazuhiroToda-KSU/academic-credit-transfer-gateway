@@ -1,0 +1,44 @@
+{
+  "_about": "University B (univ-b) の Docker 用トラストリスト。`pnpm regenerate-trust-lists-docker` で keys/*/public.jwk.json から生成。gateway_url は docker-compose のサービス名を使い、内部 cxp ネットワーク経由で双方が到達できる。",
+  "version": 1,
+  "members": [
+    {
+      "iss": "https://univ-a.example",
+      "name": "University A",
+      "gateway_url": "https://univ-a:8443",
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "x": "XRiKwLYwp2pbKrCqprSfL4MKN59buu1Fr5jzOdH1UPk",
+            "y": "7gBs1b1MygsM0sLT0Ho7CK6u5hMQA1r_A0e7U4rabao",
+            "crv": "P-256",
+            "kid": "gw-2026-01",
+            "alg": "ES256",
+            "use": "sig"
+          }
+        ]
+      },
+      "tls_cert_pem": "-----BEGIN CERTIFICATE-----\r\nMIIDfjCCAmagAwIBAgIRAK3ZOFm/BgSo1ADuw69Y5jgwDQYJKoZIhvcNAQELBQAw\r\nQjEfMB0GA1UEAxMWaHR0cHM6Ly91bml2LWEuZXhhbXBsZTEfMB0GA1UEChMWaHR0\r\ncHM6Ly91bml2LWEuZXhhbXBsZTAeFw0yNjExMjIxMTI3MDZaFw0zMTExMjIxMTI3\r\nMDZaMEIxHzAdBgNVBAMTFmh0dHBzOi8vdW5pdi1hLmV4YW1wbGUxHzAdBgNVBAoT\r\nFmh0dHBzOi8vdW5pdi1hLmV4YW1wbGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw\r\nggEKAoIBAQCZWWYR4jtmBpO0jS+dHHtsLIlKx0IBG3FGUm/TifT/8X0ti7GjVFGH\r\nIvYYwT9XjWEnWSt855SRWG1HotJK80WMIKqY/mhgX0I2HIuaYUUhDRxffPlNTHHa\r\nh5mqXPY8TfX3po8DKQxbnU+1dRNAB53H739nHhlzDn3vgX+/vfULsEiGk0YYmCmy\r\nL1oJnC66VuQbwEGd33xzgJg7a/UJYsKg+R8ZZtHGOB/JkKoV3qR5Tg2tEo20bHI1\r\ngjgHG5wtCyyqX0qyBX/zapJzbomsYuC1eNhkUr1SR/JoTlP39wta/74CdyMxaU4F\r\nkU6MUSiEhtUPs8s978/S5CoBAuiibRl9AgMBAAGjbzBtMAkGA1UdEwQCMAAwCwYD\r\nVR0PBAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjA0BgNVHREE\r\nLTArggZ1bml2LWGCCWxvY2FsaG9zdIcEfwAAAYcQAAAAAAAAAAAAAAAAAAAAATAN\r\nBgkqhkiG9w0BAQsFAAOCAQEAToUQsqrVunx3dkXpJz9jhL5TkGHkI1aoE+x60bpj\r\nyIlf00KZ/pgH0pvMYfFD7C4REISuKgyZVKYkGjYlCkj4PANAU+IPYvhFCrQ61SVw\r\n3wpIXxKuTJmvx6PTSOGhDPQinkJXwJyEojAQTmHyM9gjEZ+9Uf57mqZ5wo229HlC\r\nAq7n4bn5+2xkLnQHz2Ha7qaKfqiORlcnKZI3foBpZbUf215QO1pLAcYBPHe++Lff\r\nBpRjoLZHsf3YpSWpxur6LgyZdlLRrjIa/aQeKp/2bRpTn9GDJGl/RR0EtEevF5mM\r\n6cffcLoiwiIXcgfVI84yFWUnmLx+r9z2OzRtCbdV2q0v4Q==\r\n-----END CERTIFICATE-----\r\n"
+    },
+    {
+      "iss": "https://univ-b.example",
+      "name": "University B",
+      "gateway_url": "https://univ-b:8443",
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "x": "9G5yeQneWQmVFJKkEUVh8N0FMd-p21qZtAsss4SVyw4",
+            "y": "LGpxDt_hxNmIn5PgTT-T6Z4IOl3i28ba_gQZv0sQ46E",
+            "crv": "P-256",
+            "kid": "gw-2026-01",
+            "alg": "ES256",
+            "use": "sig"
+          }
+        ]
+      },
+      "tls_cert_pem": "-----BEGIN CERTIFICATE-----\r\nMIIDfjCCAmagAwIBAgIRAM/rsBg/7DeIJ1/qo/dFwHkwDQYJKoZIhvcNAQELBQAw\r\nQjEfMB0GA1UEAxMWaHR0cHM6Ly91bml2LWIuZXhhbXBsZTEfMB0GA1UEChMWaHR0\r\ncHM6Ly91bml2LWIuZXhhbXBsZTAeFw0yNjExMjIxMTI3MDdaFw0zMTExMjIxMTI3\r\nMDdaMEIxHzAdBgNVBAMTFmh0dHBzOi8vdW5pdi1iLmV4YW1wbGUxHzAdBgNVBAoT\r\nFmh0dHBzOi8vdW5pdi1iLmV4YW1wbGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw\r\nggEKAoIBAQDMXZDQmsq0HZg5+JieWW5+mZ3V+crpO+x0JsYNU8KRZWX0ipzbpULq\r\n0CkghYNxGFlPP/RJSnIwLdRckSFSYhqDmYUj1aTZZSygVG8nHaQcNFVnwLYl81L0\r\ninjSUDZ+8JahwUnkxW/divnJaJuTjODg/XQWh1Ja/sBMFvFFrFi+fxB9rs9jtvGY\r\nl6ukznErycVxZhEwGfE03Jbyh7u2I7ShZqMTwHyU7+jgE9Q+utTQCDkxYZx0+y3a\r\nITNX+5B8OJ5lVB3DdCsIICKZiFJ+Pe/BY2nCp15+XCNu7ZARhPE1agx1ax2VK52m\r\nOauASlM2jLsnCWyTvdV6QlC05Pnx8GbzAgMBAAGjbzBtMAkGA1UdEwQCMAAwCwYD\r\nVR0PBAQDAgWgMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjA0BgNVHREE\r\nLTArggZ1bml2LWKCCWxvY2FsaG9zdIcEfwAAAYcQAAAAAAAAAAAAAAAAAAAAATAN\r\nBgkqhkiG9w0BAQsFAAOCAQEAFhtU/cfDFys0SZOC1Lp9DFiBTRvFF5Bzy6c1hPSD\r\ngm6wc8zxMluwzktCqkOfTdJkTEljqTDuoBMQ5OJkpL5wdxrx2h+bhMyPbogdCZsw\r\n8cQ7+RTKA99e70CTTMVRBdBEhRrgev6yp7p3/mD2asM4iZ6xYDD0rmSNfC7M1znc\r\nkS/rc7qJfrW12EqTUhREu+0jPXsCCWdVjHCABhe9o3+nmTXzZ6D/Rz0Z/UWeuohw\r\nLMKRozHRaCQIxE2V+Q2BigzVX1yQ7Dssz2p/eIG+gYnOBjYzLsf2eifpPvtnaixR\r\ntQ3dAgipGxspFhmmyhdWRwlNyEnKlvOft0sHMQLmK57Y5Q==\r\n-----END CERTIFICATE-----\r\n"
+    }
+  ]
+}

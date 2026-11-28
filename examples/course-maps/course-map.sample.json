@@ -1,0 +1,65 @@
+[
+  {
+    "course_key": "CX-101",
+    "course1": "データ活用入門",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0101",
+    "course_title": "データ活用入門(単位互換)",
+    "term_code": "S1"
+  },
+  {
+    "course_key": "CX-102",
+    "course1": "地域連携演習",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0102",
+    "course_title": "地域連携演習(単位互換)",
+    "term_code": "S1"
+  },
+  {
+    "course_key": "CX-103",
+    "course1": "国際コミュニケーション基礎",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0103",
+    "course_title": "国際コミュニケーション基礎(単位互換)",
+    "term_code": "S1"
+  },
+  {
+    "course_key": "CX-104",
+    "course1": "プログラミング基礎",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0104",
+    "course_title": "プログラミング基礎(単位互換)",
+    "term_code": "S2"
+  },
+  {
+    "course_key": "CX-105",
+    "course1": "統計学入門",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0105",
+    "course_title": "統計学入門(単位互換)",
+    "term_code": "S2"
+  },
+  {
+    "course_key": "CX-106",
+    "course1": "環境科学概論",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0106",
+    "course_title": "環境科学概論(単位互換)",
+    "term_code": "S2"
+  },
+  {
+    "course_key": "CX-107",
+    "course1": "情報倫理",
+    "provider_iss": "https://univ-b.example",
+    "term": "2026",
+    "course_code": "XC-0107",
+    "course_title": "情報倫理(単位互換)",
+    "term_code": "S2"
+  }
+]

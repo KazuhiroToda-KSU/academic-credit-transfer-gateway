@@ -1,0 +1,16 @@
+{
+  "_about": "enrollment_cancellation: home institution (University A) → host institution (University B) in this example; the host may send it as well. Withdraws the enrollment identified by request_id before a grade is reported. This example belongs to a different workflow (another student) than the other files in this directory, so its request_id differs. Decoded JWS (see ./README.md).",
+  "header": {
+    "alg": "ES256",
+    "kid": "gw-2026-01",
+    "typ": "JWT"
+  },
+  "payload": {
+    "iss": "https://univ-a.example",
+    "aud": "https://univ-b.example",
+    "iat": 1784073600,
+    "request_id": "5e7b1c90-2f4a-4d6e-9a31-8c0d7e5f2b46",
+    "msg_type": "enrollment_cancellation",
+    "reason": "学生本人より履修取消の申し出があったため"
+  }
+}

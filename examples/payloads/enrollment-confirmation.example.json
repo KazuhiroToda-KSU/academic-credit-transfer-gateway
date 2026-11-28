@@ -1,0 +1,19 @@
+{
+  "_about": "enrollment_confirmation: home institution (University A) → host institution (University B). Registers a student for a course. student_shared_id is the shared student identifier defined by the agreement (an ePPN-style value here). student_display_name is optional: it is present only when the sending Gateway sets send_student_name to true. The optional student_email is omitted. Decoded JWS (see ./README.md).",
+  "header": {
+    "alg": "ES256",
+    "kid": "gw-2026-01",
+    "typ": "JWT"
+  },
+  "payload": {
+    "iss": "https://univ-a.example",
+    "aud": "https://univ-b.example",
+    "iat": 1782864000,
+    "request_id": "0a4d8f12-7c63-4a9b-8e12-3b5d9c2a4f1b",
+    "msg_type": "enrollment_confirmation",
+    "student_shared_id": "u24k0001@univ-a.example",
+    "student_display_name": "山田 太郎",
+    "target_course_id": "データ活用入門",
+    "target_term": "2026"
+  }
+}

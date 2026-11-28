@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Layer 2 message payload",
+  "description": "Generated from the Zod schemas in src/messages/*.ts by `pnpm generate-json-schema`. The Zod schemas are the source of truth; see spec/messages.md.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/InquiryRequest"
+    },
+    {
+      "$ref": "#/$defs/InquiryResponse"
+    },
+    {
+      "$ref": "#/$defs/EnrollmentConfirmation"
+    },
+    {
+      "$ref": "#/$defs/GradeReport"
+    },
+    {
+      "$ref": "#/$defs/EnrollmentCancellation"
+    },
+    {
+      "$ref": "#/$defs/ProtocolError"
+    }
+  ],
+  "$defs": {
+    "InquiryRequest": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aud": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "msg_type": {
+          "const": "inquiry_request"
+        },
+        "target_course_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prerequisites_completed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "iat",
+        "request_id",
+        "msg_type",
+        "target_course_id",
+        "target_term"
+      ]
+    },
+    "InquiryResponse": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aud": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "msg_type": {
+          "const": "inquiry_response"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "acceptable",
+            "not_acceptable"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "iat",
+        "request_id",
+        "msg_type",
+        "status"
+      ]
+    },
+    "EnrollmentConfirmation": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aud": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "msg_type": {
+          "const": "enrollment_confirmation"
+        },
+        "student_shared_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "student_email": {
+          "type": "string",
+          "format": "email"
+        },
+        "student_display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_course_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_term": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "iat",
+        "request_id",
+        "msg_type",
+        "student_shared_id",
+        "target_course_id",
+        "target_term"
+      ]
+    },
+    "GradeReport": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aud": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "msg_type": {
+          "const": "grade_report"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "student_shared_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_course_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "badge_name": {
+          "type": "string"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "iat",
+        "request_id",
+        "msg_type",
+        "score",
+        "target_course_id",
+        "target_term"
+      ]
+    },
+    "EnrollmentCancellation": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aud": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "msg_type": {
+          "const": "enrollment_cancellation"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "iat",
+        "request_id",
+        "msg_type",
+        "reason"
+      ]
+    },
+    "ProtocolError": {
+      "type": "object",
+      "properties": {
+        "iss": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aud": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "msg_type": {
+          "const": "protocol_error"
+        },
+        "error_code": {
+          "type": "string",
+          "enum": [
+            "invalid_signature",
+            "unknown_request_id",
+            "invalid_state_transition",
+            "unsupported_message",
+            "internal_error"
+          ]
+        },
+        "error_message": {
+          "type": "string"
+        },
+        "related_request_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        }
+      },
+      "required": [
+        "iss",
+        "aud",
+        "iat",
+        "request_id",
+        "msg_type",
+        "error_code"
+      ]
+    }
+  }
+}

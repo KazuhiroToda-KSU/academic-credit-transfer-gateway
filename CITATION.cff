@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Academic Credit Transfer Gateway — Reference Implementation"
+message: "If you use this software, please cite the paper given in preferred-citation."
+type: software
+authors:
+  - family-names: "Toda"
+    given-names: "Kazuhiro"
+license: Apache-2.0
+keywords:
+  - academic-credit-transfer
+  - higher-education
+  - inter-institutional-protocol
+  - jws
+  - verifiable-credentials
+preferred-citation:
+  type: conference-paper
+  title: "A VC-Aligned Backend Protocol for Inter-Institutional Credit Transfer"
+  authors:
+    - family-names: "Toda"
+      given-names: "Kazuhiro"
+    - family-names: "Hori"
+      given-names: "Masumi"
+    - family-names: "Akiyama"
+      given-names: "Toyokazu"
+  collection-title: "Proceedings of the 2026 IEEE Annual Computers, Software, and Applications Conference (COMPSAC), SDIM Workshop"
+  year: 2026

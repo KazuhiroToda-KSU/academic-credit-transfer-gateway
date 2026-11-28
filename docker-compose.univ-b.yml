@@ -1,0 +1,77 @@
+# Institution B (univ-b, host role) — standalone Gateway stack.
+#
+# Intended for the host institution's own server. Communication with
+# the home institution (univ-a) goes through whatever public domain
+# the home operates, so the home's `tls_cert_pem` must be obtained
+# out-of-band and added to the local trust list.
+#
+# For trying both institutions on one machine, use the bundled
+# `docker-compose.yml` instead — its bridge network handles peer
+# discovery automatically.
+#
+# Setup + run (no host-side pnpm required):
+#   docker compose -f docker-compose.univ-b.yml up --build
+#
+# Exposed ports (host machine):
+#   8081  UI / dashboard         (operator browser; published on 127.0.0.1 only)
+#   8443  /messages (mTLS)       (incoming from peer Gateway = univ-a)
+#
+# The TLS certificate must name the hostname the peer uses to reach this
+# Gateway (the host part of this Gateway's gateway_url in the peer's trust
+# list). The peer verifies it. Set it before the first start, for example:
+#   TLS_EXTRA_HOSTNAMES=gateway.univ-b.example docker compose -f docker-compose.univ-b.yml up --build
+# The certificate is generated once; to change the names later, delete
+# keys/univ-b/tls.key and keys/univ-b/tls.crt and start again, then send the
+# new certificate to the peer.
+#
+# Only 8443 must be reachable from the peer Gateway. The UI has no login:
+# keep it on the loopback interface, or put it behind a reverse proxy that
+# authenticates operators and restricts source addresses.
+
+services:
+  init:
+    build: .
+    container_name: cxp-univ-b-init
+    command: ["bash", "scripts/docker-init.sh", "univ-b"]
+    environment:
+      TLS_EXTRA_HOSTNAMES: ${TLS_EXTRA_HOSTNAMES:-}
+    volumes:
+      - ./keys:/app/keys
+      - ./examples/trust-lists:/app/examples/trust-lists
+    networks:
+      - cxp
+
+  univ-b:
+    build: .
+    container_name: cxp-univ-b
+    command: ["pnpm", "gateway", "examples/configs/univ-b.docker.json"]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8081:8081"
+      - "8443:8443"
+    volumes:
+      - ./keys/univ-b:/app/keys/univ-b:ro
+      - ./examples/trust-lists/univ-b.docker.json:/app/examples/trust-lists/univ-b.docker.json:ro
+      - univ-b-data:/app/data
+    networks:
+      - cxp
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; fetch('https://127.0.0.1:8081/health').then(r => process.exit(r.ok ? 0 : 1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  cxp:
+    driver: bridge
+
+volumes:
+  univ-b-data:

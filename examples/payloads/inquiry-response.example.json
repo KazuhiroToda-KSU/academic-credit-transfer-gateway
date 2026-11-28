@@ -1,0 +1,16 @@
+{
+  "_about": "inquiry_response: host institution (University B) → home institution (University A). Answers the inquiry_request with the same request_id. status is acceptable or not_acceptable; reason is optional and omitted here. Decoded JWS (see ./README.md).",
+  "header": {
+    "alg": "ES256",
+    "kid": "gw-2026-01",
+    "typ": "JWT"
+  },
+  "payload": {
+    "iss": "https://univ-b.example",
+    "aud": "https://univ-a.example",
+    "iat": 1780876800,
+    "request_id": "0a4d8f12-7c63-4a9b-8e12-3b5d9c2a4f1b",
+    "msg_type": "inquiry_response",
+    "status": "acceptable"
+  }
+}
